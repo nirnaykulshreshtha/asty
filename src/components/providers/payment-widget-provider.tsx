@@ -1,7 +1,7 @@
 /**
  * Payment Widget Provider
  * ----------------------
- * Provides configuration and context for the @matching-platform/payment-widget.
+ * Provides configuration and context for the @paykit/react.
  * This component wraps the application with the necessary setup for cross-chain payments.
  * 
  * Features:
@@ -18,11 +18,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useWalletClient, useAccount } from "wagmi"
-import { PaymentWidgetProvider as BasePaymentWidgetProvider, } from "@matching-platform/payment-widget"
-import type { SetupConfig } from "@matching-platform/payment-widget"
+import { PaymentWidgetProvider as BasePaymentWidgetProvider, } from "@paykit/react"
+import type { SetupConfig } from "@paykit/react"
 import { config as wagmiConfig } from "@/configs/wagmi"
 
-import "@matching-platform/payment-widget/styles.css"
+import "@paykit/react/styles.css"
 
 import { logger } from "@/lib/logger"
 
@@ -67,6 +67,8 @@ export function PaymentWidgetProvider({ children }: { children: React.ReactNode 
   }, [rawWalletClient, status])
 
   const setupConfig = useMemo<SetupConfig>(() => {
+
+    const infuraApiKey = process.env.NEXT_PUBLIC_INFURA_API_KEY
     const config: SetupConfig = {
       supportedChains: [
         {
@@ -74,8 +76,8 @@ export function PaymentWidgetProvider({ children }: { children: React.ReactNode 
           name: 'Ethereum',
           logoUrl: 'https://sepolia.etherscan.io/images/svg/brands/ethereum-original.svg',
           logoUrlDark: 'https://sepolia.etherscan.io/images/svg/brands/ethereum-original-light.svg',
-          rpcUrl: process.env.NEXT_PUBLIC_ETHEREUM_RPC_URL || 'https://ethereum-mainnet.core.chainstack.com/974ecc7fcd719f2ee35a8e8731a166a4',
-          rpcWsUrl: process.env.NEXT_PUBLIC_ETHEREUM_WS_URL || 'wss://ethereum-mainnet.core.chainstack.com/974ecc7fcd719f2ee35a8e8731a166a4',
+          rpcUrl: process.env.NEXT_PUBLIC_ETHEREUM_RPC_URL || `https://mainnet.infura.io/v3/${infuraApiKey}`,
+          rpcWsUrl: process.env.NEXT_PUBLIC_ETHEREUM_WS_URL || `wss://mainnet.infura.io/ws/v3/${infuraApiKey}`,
           blockExplorerUrl: 'https://etherscan.io',
           nativeCurrency: defaultNative('ETH'),
       },
@@ -84,8 +86,8 @@ export function PaymentWidgetProvider({ children }: { children: React.ReactNode 
           name: 'Base',
           logoUrl: 'https://basescan.org/assets/base/images/svg/logos/chain-light.svg?v=25.10.4.0',
           logoUrlDark: 'https://basescan.org/assets/base/images/svg/logos/chain-dark.svg?v=25.10.4.0',
-          rpcUrl: process.env.NEXT_PUBLIC_BASE_RPC_URL || 'https://base-mainnet.core.chainstack.com/d93c56071ff6e150acd85f444dcdf7f1',
-          rpcWsUrl: process.env.NEXT_PUBLIC_BASE_WS_URL || 'wss://base-mainnet.core.chainstack.com/d93c56071ff6e150acd85f444dcdf7f1',
+          rpcUrl: process.env.NEXT_PUBLIC_BASE_RPC_URL || `https://base-mainnet.infura.io/v3/${infuraApiKey}`,
+          rpcWsUrl: process.env.NEXT_PUBLIC_BASE_WS_URL || `wss://base-mainnet.infura.io/ws/v3/${infuraApiKey}`,
           blockExplorerUrl: 'https://basescan.org',
           nativeCurrency: defaultNative('ETH'),
       },
@@ -94,8 +96,8 @@ export function PaymentWidgetProvider({ children }: { children: React.ReactNode 
           name: 'Arbitrum',
           logoUrl: 'https://arbiscan.io/assets/arbitrum/images/svg/logos/chain-light.svg?v=25.10.4.0',
           logoUrlDark: 'https://arbiscan.io/assets/arbitrum/images/svg/logos/chain-dark.svg?v=25.10.4.0',
-          rpcUrl: process.env.NEXT_PUBLIC_ARBITRUM_RPC_URL || 'https://arbitrum-mainnet.core.chainstack.com/c24ac5289d91cc2e198c5ea1e9eb9b13',
-          rpcWsUrl: process.env.NEXT_PUBLIC_ARBITRUM_WS_URL || 'wss://arbitrum-mainnet.core.chainstack.com/c24ac5289d91cc2e198c5ea1e9eb9b13',
+          rpcUrl: process.env.NEXT_PUBLIC_ARBITRUM_RPC_URL || `https://arbitrum-mainnet.infura.io/v3/${infuraApiKey}`,
+          rpcWsUrl: process.env.NEXT_PUBLIC_ARBITRUM_WS_URL || `wss://arbitrum-mainnet.infura.io/ws/v3/${infuraApiKey}`,
           blockExplorerUrl: 'https://arbiscan.io',
           nativeCurrency: defaultNative('ETH'),
       },
@@ -104,8 +106,8 @@ export function PaymentWidgetProvider({ children }: { children: React.ReactNode 
           name: 'BNB Smart Chain',
           logoUrl: 'https://bscscan.com/assets/bsc/images/svg/logos/chain-light.svg?v=25.10.4.0',
           logoUrlDark: 'https://bscscan.com/assets/bsc/images/svg/logos/chain-dark.svg?v=25.10.4.0',
-          rpcUrl: process.env.NEXT_PUBLIC_BNB_RPC_URL || 'https://bsc-mainnet.core.chainstack.com/9bf2bf94ce561d6c3869118f5717e1ee',
-          rpcWsUrl: process.env.NEXT_PUBLIC_BNB_WS_URL || 'wss://bsc-mainnet.core.chainstack.com/9bf2bf94ce561d6c3869118f5717e1ee',
+          rpcUrl: process.env.NEXT_PUBLIC_BNB_RPC_URL || `https://bsc-mainnet.infura.io/v3/${infuraApiKey}`,
+          rpcWsUrl: process.env.NEXT_PUBLIC_BNB_WS_URL || `wss://bsc-mainnet.infura.io/ws/v3/${infuraApiKey}`,
           blockExplorerUrl: 'https://bscscan.com',
           nativeCurrency: defaultNative('BNB', 18),
       },
@@ -114,8 +116,8 @@ export function PaymentWidgetProvider({ children }: { children: React.ReactNode 
           name: 'Optimism',
           logoUrl: 'https://optimistic.etherscan.io/assets/optimism/images/svg/logos/chain-light.svg?v=25.10.4.0',
           logoUrlDark: 'https://optimistic.etherscan.io/assets/optimism/images/svg/logos/chain-dark.svg?v=25.10.4.0',
-          rpcUrl: process.env.NEXT_PUBLIC_OPTIMISM_RPC_URL || 'https://optimism-mainnet.core.chainstack.com/fd142682867420a63f37e66331e56957',
-          rpcWsUrl: process.env.NEXT_PUBLIC_OPTIMISM_WS_URL || 'wss://optimism-mainnet.core.chainstack.com/fd142682867420a63f37e66331e56957',
+            rpcUrl: process.env.NEXT_PUBLIC_OPTIMISM_RPC_URL || `https://optimism-mainnet.infura.io/v3/${infuraApiKey}`,
+          rpcWsUrl: process.env.NEXT_PUBLIC_OPTIMISM_WS_URL || `wss://optimism-mainnet.infura.io/ws/v3/${infuraApiKey}`,
           blockExplorerUrl: 'https://optimistic.etherscan.io',
           nativeCurrency: defaultNative('ETH'),
       },
@@ -124,8 +126,8 @@ export function PaymentWidgetProvider({ children }: { children: React.ReactNode 
           name: 'Polygon',
           logoUrl: 'https://polygonscan.com/assets/poly/images/svg/logos/chain-light.svg?v=25.10.4.0',
           logoUrlDark: 'https://polygonscan.com/assets/poly/images/svg/logos/chain-dark.svg?v=25.10.4.0',
-          rpcUrl: process.env.NEXT_PUBLIC_POLYGON_RPC_URL || 'https://polygon-mainnet.core.chainstack.com/a6819c270ce905b1760086252a751b43',
-          rpcWsUrl: process.env.NEXT_PUBLIC_POLYGON_WS_URL || 'wss://polygon-mainnet.core.chainstack.com/a6819c270ce905b1760086252a751b43',
+          rpcUrl: process.env.NEXT_PUBLIC_POLYGON_RPC_URL || `https://polygon-mainnet.infura.io/v3/${infuraApiKey}`,
+          rpcWsUrl: process.env.NEXT_PUBLIC_POLYGON_WS_URL || `wss://polygon-mainnet.infura.io/ws/v3/${infuraApiKey}`,
           blockExplorerUrl: 'https://polygonscan.com',
           nativeCurrency: defaultNative('MATIC'),
       },
@@ -133,8 +135,8 @@ export function PaymentWidgetProvider({ children }: { children: React.ReactNode 
           [{
             chainId: 11155111, // Sepolia
             name: "Sepolia",
-            rpcUrl: process.env.NEXT_PUBLIC_ETHEREUM_SEPOLIA_RPC_URL || 'https://ethereum-sepolia.core.chainstack.com/0e277d48f1a45d9bff67c1dab4f51560',
-            rpcWsUrl: process.env.NEXT_PUBLIC_ETHEREUM_SEPOLIA_WS_URL || 'wss://ethereum-sepolia.core.chainstack.com/0e277d48f1a45d9bff67c1dab4f51560',
+            rpcUrl: process.env.NEXT_PUBLIC_ETHEREUM_SEPOLIA_RPC_URL || `https://ethereum-sepolia.infura.io/v3/${infuraApiKey}`,
+            rpcWsUrl: process.env.NEXT_PUBLIC_ETHEREUM_SEPOLIA_WS_URL || `wss://ethereum-sepolia.infura.io/ws/v3/${infuraApiKey}`,
             blockExplorerUrl: "https://sepolia.etherscan.io",
             nativeCurrency: {
               name: "Sepolia",
@@ -145,8 +147,8 @@ export function PaymentWidgetProvider({ children }: { children: React.ReactNode 
           {
             chainId: 84532, // Base Sepolia
             name: "Base Sepolia",
-            rpcUrl: process.env.NEXT_PUBLIC_BASE_SEPOLIA_RPC_URL || 'https://base-sepolia.core.chainstack.com/aacc294142486b77a001918cb5e6426e',
-            rpcWsUrl: process.env.NEXT_PUBLIC_BASE_SEPOLIA_WS_URL || 'wss://base-sepolia.core.chainstack.com/aacc294142486b77a001918cb5e6426e',
+            rpcUrl: process.env.NEXT_PUBLIC_BASE_SEPOLIA_RPC_URL || `https://base-sepolia.infura.io/v3/${infuraApiKey}`,
+            rpcWsUrl: process.env.NEXT_PUBLIC_BASE_SEPOLIA_WS_URL || `wss://base-sepolia.infura.io/ws/v3/${infuraApiKey}`,
             blockExplorerUrl: "https://sepolia.basescan.org",
             nativeCurrency: {
               name: "Base Sepolia",

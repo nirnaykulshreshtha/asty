@@ -1,14 +1,14 @@
 /**
  * Registration Payment Dialog
  * ---------------------------
- * Encapsulates the `@matching-platform/payment-widget` dialog used to process
+ * Encapsulates the `@paykit/react` dialog used to process
  * the $100 Early Membership payment. The component remains stateless so the
  * parent container can inject logging behavior and manage registration state.
  */
 
 import { Button } from "@/components/ui/button"
 import { ResponsiveDialog } from "@/components/ui/responsive-dialog"
-import { PaymentWidget, type PaymentConfig } from "@matching-platform/payment-widget"
+import { PaymentWidget, type PaymentConfig } from "@paykit/react"
 
 /**
  * Props supported by `RegistrationPaymentDialog`.

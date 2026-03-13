@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useAccount, usePublicClient, useReadContract, useWriteContract, useChainId, useSwitchChain } from "wagmi"
 import { BaseError, formatUnits, zeroAddress, type Address } from "viem"
-import { encodeCalls, type PaymentConfig } from "@matching-platform/payment-widget"
+import { encodeCalls, type PaymentConfig } from "@paykit/react"
 
 import { logger } from "@/lib/logger"
 import { DecorativeBackground } from "@/components/ui/DecorativeBackground"

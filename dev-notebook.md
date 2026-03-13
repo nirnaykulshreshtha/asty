@@ -968,7 +968,7 @@ Impact:
 
 ## 2025-01-27 – Payment Widget Integration
 
-Context: The RegistrationSection needed to integrate a real payment processing system using the @matching-platform/payment-widget package to handle $100 Early Membership payments via cross-chain deposits.
+Context: The RegistrationSection needed to integrate a real payment processing system using the @paykit/react package to handle $100 Early Membership payments via cross-chain deposits.
 
 Changes:
 - **Created `src/components/providers/payment-widget-provider.tsx`**:
@@ -983,7 +983,7 @@ Changes:
   - Ensures payment widget has access to wallet client throughout the application
   - Proper provider hierarchy: WagmiProvider → PaymentWidgetProvider → ThemeProvider → LazyMotionProvider
 - **Enhanced `src/components/pages/home/RegistrationSection.tsx`**:
-  - Imported PaymentWidget component from @matching-platform/payment-widget
+  - Imported PaymentWidget component from @paykit/react
   - Added payment widget state management (showPaymentWidget)
   - Configured payment for $100 USDC on Base Mainnet
   - Payment config: 100 USDC (6 decimals) = 100 * 1_000_000 tokens
@@ -1008,7 +1008,7 @@ Features:
 - **Integration with Existing Flow**: Seamless integration with wallet connection and referral system
 
 Technical Details:
-- Payment Widget: @matching-platform/payment-widget from GitHub
+- Payment Widget: @paykit/react from GitHub
 - Provider Pattern: Shared payment infrastructure via context
 - Wallet Integration: Uses wagmi's useWalletClient for wallet operations
 - Token Configuration: USDC on Base with proper decimal handling (6 decimals)

@@ -343,8 +343,11 @@ export function RegistrationSection({ motionReduced }: RegistrationSectionProps)
 
     const depositTokenDecimals = Number(process.env.NEXT_PUBLIC_DEPOSIT_TOKEN_DECIMALS ?? 18)
     const _targetAmount = Number(process.env.NEXT_PUBLIC_TARGET_AMOUNT ?? 1)
+    const _platformFee = Number(process.env.NEXT_PUBLIC_PLATFORM_FEE ?? 0)
 
-    const targetAmount = process.env.NEXT_PUBLIC_IS_TESTNET === "true" ? BigInt(_targetAmount * 10 ** depositTokenDecimals) : BigInt(_targetAmount * 10 ** depositTokenDecimals)
+    const _finalAmount = _targetAmount + _platformFee
+
+    const targetAmount = process.env.NEXT_PUBLIC_IS_TESTNET === "true" ? BigInt(_finalAmount * 10 ** depositTokenDecimals) : BigInt(_finalAmount * 10 ** depositTokenDecimals)
 
     logger.info("payment-widget:config:creating", {
       targetTokenAddress: depositTokenAddress,
@@ -1090,7 +1093,7 @@ export function RegistrationSection({ motionReduced }: RegistrationSectionProps)
             <CardHeader className="pb-4">
               <CardTitle className="text-lg text-foreground">Early Membership</CardTitle>
               <CardDescription className="text-muted-foreground">
-                $100 lifetime position • 12-level referral network • Lifetime income engine
+                $100 lifetime position + $2 fee • 12-level referral network • Lifetime income engine
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
